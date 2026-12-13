@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ── Brand ─────────────────────────────────────────────────────────────── */
+  --brand-50:  #eff6ff;
+  --brand-100: #dbeafe;
+  --brand-200: #bfdbfe;
+  --brand-500: #3b82f6;   /* primary CTA */
+  --brand-600: #2563eb;   /* primary hover / active link */
+  --brand-700: #1d4ed8;
+  --brand-900: #1e3a8a;
+
+  /* Recite / voice feature uses purple */
+  --accent-purple-50:  #faf5ff;
+  --accent-purple-100: #f3e8ff;
+  --accent-purple-200: #e9d5ff;
+  --accent-purple-500: #a855f7;
+  --accent-purple-600: #9333ea;
+  --accent-purple-700: #7e22ce;
+
+  /* Exam-night uses indigo */
+  --accent-indigo-100: #e0e7ff;
+  --accent-indigo-600: #4f46e5;
+  --accent-indigo-700: #4338ca;
+
+  /* Streak / flame */
+  --accent-orange-50:  #fff7ed;
+  --accent-orange-500: #f97316;
+  --accent-orange-700: #c2410c;
+
+  /* ── Neutrals (gray) ───────────────────────────────────────────────────── */
+  --gray-50:  #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-900: #111827;
+
+  /* ── Semantic surfaces ─────────────────────────────────────────────────── */
+  --bg-app:       var(--gray-50);       /* page background */
+  --bg-surface:   #ffffff;              /* cards, nav, modals */
+  --bg-subtle:    var(--gray-100);      /* inset / disabled fields */
+  --border:       var(--gray-200);      /* default hairline */
+  --border-strong:var(--gray-300);
+  --border-focus: var(--brand-500);
+
+  /* ── Semantic text ─────────────────────────────────────────────────────── */
+  --fg-1:    var(--gray-900);           /* primary headings, numerals */
+  --fg-2:    var(--gray-700);           /* body copy */
+  --fg-3:    var(--gray-500);           /* secondary / metadata */
+  --fg-4:    var(--gray-400);           /* placeholder, disabled */
+  --fg-on-brand: #ffffff;
+
+  /* ── Score color scale (5-step medical gradient) ──────────────────────── */
+  --score-critical:    #ef4444;   /*  0–39   */
+  --score-needs-work:  #f97316;   /* 40–59   */
+  --score-developing:  #eab308;   /* 60–74   */
+  --score-strong:      #3b82f6;   /* 75–89   */
+  --score-mastered:    #10b981;   /* 90–100  */
+
+  /* Simplified 3-stop (used in most cards across the codebase) */
+  --score-low-fg:  #dc2626;  --score-low-bg:  #fef2f2;  --score-low-bar:  #ef4444;
+  --score-mid-fg:  #ca8a04;  --score-mid-bg:  #fefce8;  --score-mid-bar:  #eab308;
+  --score-high-fg: #16a34a;  --score-high-bg: #f0fdf4;  --score-high-bar: #22c55e;
+
+  /* ── Feedback colors ───────────────────────────────────────────────────── */
+  --success-50: #f0fdf4;  --success-200: #bbf7d0;  --success-500: #22c55e;  --success-700: #15803d;
+  --warning-50: #fefce8;  --warning-200: #fef08a;  --warning-500: #eab308;  --warning-700: #a16207;
+  --danger-50:  #fef2f2;  --danger-200:  #fecaca;  --danger-500:  #ef4444;  --danger-700:  #b91c1c;
+  --info-50:    #eff6ff;  --info-200:    #bfdbfe;  --info-500:    #3b82f6;  --info-700:    #1d4ed8;
+
+  /* ── Typography ────────────────────────────────────────────────────────── */
+  --font-heading: 'Sora', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Type scale (matches Tailwind text-xs … text-5xl used throughout app) */
+  --text-xs:   0.75rem;   /* 12 — micro labels, metadata */
+  --text-sm:   0.875rem;  /* 14 — default body, buttons, nav */
+  --text-base: 1rem;      /* 16 — comfortable reading */
+  --text-lg:   1.125rem;  /* 18 — question prompts, card titles */
+  --text-xl:   1.25rem;   /* 20 — section headings */
+  --text-2xl:  1.5rem;    /* 24 — page titles */
+  --text-4xl:  2.25rem;   /* 36 — gauge numerals */
+  --text-5xl:  3rem;      /* 48 — readiness gauge % */
+
+  /* Weights */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* Line heights */
+  --lh-tight:  1.2;
+  --lh-snug:   1.35;
+  --lh-normal: 1.5;
+  --lh-relaxed:1.65;
+
+  /* ── Spacing (Tailwind-derived 4pt scale) ─────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── Radius ────────────────────────────────────────────────────────────── */
+  --radius-sm:   6px;    /* small chips */
+  --radius-md:   8px;    /* buttons, inputs, small cards */
+  --radius-lg:   12px;   /* nested cards, modals */
+  --radius-xl:   16px;   /* primary cards, hero CTA */
+  --radius-2xl:  20px;   /* large content cards, modal shells */
+  --radius-pill: 9999px; /* pills, badges, score rings */
+
+  /* ── Shadow ────────────────────────────────────────────────────────────── */
+  --shadow-sm:  0 1px 2px rgba(16,24,40,0.04);
+  --shadow-md:  0 2px 8px rgba(16,24,40,0.06), 0 1px 2px rgba(16,24,40,0.04);
+  --shadow-lg:  0 10px 24px rgba(16,24,40,0.08), 0 2px 6px rgba(16,24,40,0.04);
+  --shadow-xl:  0 20px 40px rgba(16,24,40,0.12), 0 4px 10px rgba(16,24,40,0.06);
+  --shadow-brand: 0 8px 24px rgba(59,130,246,0.22);
+  --shadow-purple:0 8px 24px rgba(168,85,247,0.22);
+
+  /* ── Motion ────────────────────────────────────────────────────────────── */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast:    120ms;
+  --dur-medium:  220ms;
+  --dur-slow:    400ms;
+
+  /* ── Aliases for primitive component compatibility ── */
+  --border-1:     var(--border);
+  --border-2:     var(--border-strong);
+  --surface-1:    var(--bg-subtle);
+  --bg-0:         var(--bg-app);
+  --fg-0:         var(--fg-1);
+  --font-display: var(--font-heading);
+  --success-600:  #16a34a;
+  --warn-500:     var(--warning-500);
+  --warn-700:     var(--warning-700);
+  --purple-600:   var(--accent-purple-600);
+  --indigo-600:   var(--accent-indigo-600);
+  --brand-300:    #93c5fd;
+  --bg-surface:   #ffffff;
+  --danger-600:   var(--danger-500);
+  --success-500:  var(--success-500, #22c55e);
+  --success-700:  #15803d;
+  --accent-purple-700: #7e22ce;
+  --brand-700:    #1d4ed8;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+  }
+
+  * {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-slate-50 text-gray-900 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-200 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-300;
+  }
+
+  .h1 { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--fg-1); letter-spacing: -0.01em; }
+  .h2 { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 600; line-height: 1.35; color: var(--fg-1); }
+  .h3 { font-family: var(--font-body); font-size: 1.125rem; font-weight: 600; line-height: 1.35; color: var(--fg-1); }
+  .body { font-family: var(--font-body); font-size: 0.875rem; font-weight: 400; line-height: 1.65; color: var(--fg-2); }
+  .caption { font-family: var(--font-body); font-size: 0.75rem; color: var(--fg-3); }
+  .eyebrow { font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand-600); }
+  .num-display { font-family: var(--font-heading); font-size: 3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .num-stat { font-family: var(--font-heading); font-size: 2.25rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--fg-1); }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .fade-in {
+    animation: fadeIn 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}

@@ -1,0 +1,17 @@
+node_modules
+dist
+.env
+*.local
+.DS_Store
+.dev.pids
+.logs/
+uploads/
+
+# added for public release
+.env.*
+!.env.example
+*.zip
+.expo/
+uploads/
+*.pem
+*.key

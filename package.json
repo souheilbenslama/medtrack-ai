@@ -1,0 +1,27 @@
+{
+  "name": "medtrack-ai",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @medtrack/web dev",
+    "dev:api": "pnpm --filter @medtrack/api dev",
+    "dev:mobile": "pnpm --filter @medtrack/mobile start",
+    "ios": "pnpm --filter @medtrack/mobile ios",
+    "android": "pnpm --filter @medtrack/mobile android",
+    "build:web": "pnpm --filter @medtrack/web build",
+    "build:api": "pnpm --filter @medtrack/api build",
+    "build": "pnpm --filter @medtrack/web build && pnpm --filter @medtrack/api build",
+    "start": "node packages/api/dist/main.js",
+    "install:all": "pnpm install"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@nestjs/core",
+      "@esbuild/linux-x64"
+    ]
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}
